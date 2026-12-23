@@ -171,7 +171,7 @@ spec → plan → implementation cycle:
 
 - **Gitea** (`gitea.civilytics.org/Civilytics/fbi_cde`, private) is where `main`
   is decided. **GitHub** (`github.com/civilytics/fbi_cde`, public) feeds
-  r-universe and the Windows/macOS CI. There is **no push mirror** between them:
+  r-universe and the Windows CI. There is **no push mirror** between them:
   GitHub only moves when someone runs `git push github main`. Do not add a Gitea
   push mirror (it force-pushes and deletes GitHub-only branches such as
   `claude/*`) or a second push URL on `origin` (every branch would go public).

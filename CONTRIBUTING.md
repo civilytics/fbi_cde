@@ -4,8 +4,8 @@
 
 Development happens in a private Gitea repository. This GitHub repository is
 the package's public home: [r-universe](https://civilytics.r-universe.dev/fbiCDE)
-builds releases from it, and GitHub Actions gives us Windows/macOS coverage
-that our Linux-only Gitea runner cannot.
+builds releases from it, including on macOS, and GitHub Actions gives us
+Windows coverage that our Linux-only Gitea runner cannot.
 
 Pull requests opened here are welcome. They get fetched, applied to the
 Gitea repository, and pushed back here -- because that merge preserves your

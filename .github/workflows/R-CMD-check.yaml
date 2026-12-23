@@ -6,7 +6,11 @@
 # (add_place_spatial_members()) pull sf and tigris from Suggests, and sf's
 # GDAL/GEOS/PROJ dependency chain is exactly the kind of thing that behaves
 # differently across Windows/macOS/Linux. r-universe builds the package for
-# all three, so catch that variance here first.
+# all three, so catch Windows and Linux problems here first.
+#
+# macOS is not in this matrix. GitHub sometimes had no macOS machine free, and
+# the whole run was then marked failed without the job starting (3 of 19 runs
+# to 2026-12-23). R-universe builds and checks every release on macOS.
 #
 # Gitea reads .gitea/workflows and GitHub reads .github/workflows, so this
 # file is inert on the canonical repo and coexists with the Gitea CI that
@@ -30,7 +34,6 @@ jobs:
       fail-fast: false
       matrix:
         config:
-          - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
           - {os: ubuntu-latest,  r: 'devel', http-user-agent: 'release'}
           - {os: ubuntu-latest,  r: 'release'}
